@@ -26,13 +26,13 @@ public:
   }
 
 #ifdef ESP32
-  void restoreFrom(File f) {
+  void restoreFrom(fs::File f) {
     f.read(_hashes, sizeof(_hashes));
     f.read((uint8_t *) &_next_idx, sizeof(_next_idx));
     f.read((uint8_t *) &_acks[0], sizeof(_acks));
     f.read((uint8_t *) &_next_ack_idx, sizeof(_next_ack_idx));
   }
-  void saveTo(File f) {
+  void saveTo(fs::File f) {
     f.write(_hashes, sizeof(_hashes));
     f.write((const uint8_t *) &_next_idx, sizeof(_next_idx));
     f.write((const uint8_t *) &_acks[0], sizeof(_acks));
